@@ -47,3 +47,23 @@ public class MyAuthService extends AuthService {
     }
 }
 ```
+
+Tener en cuenta que si el valor en `@Path` de esta clase es el mismo que el de AuthService, y ambas se registran para el despliegue en Jersey, habrá conflictos por ambigüedad. Para evitar esto, no incluir el paquete de servicios de AuthService en la aplicación Jersey:
+
+```java
+package co.edu.uniandes.csw.bookbasico.services;
+
+import org.glassfish.jersey.server.ResourceConfig;
+import javax.ws.rs.ApplicationPath;
+
+@ApplicationPath("webresources")
+public class RestConfig extends ResourceConfig {
+
+    public RestConfig() {
+        packages("co.edu.uniandes.csw.bookbasico.services");
+        packages("co.edu.uniandes.csw.bookbasico.providers");
+        //packages("co.edu.uniandes.csw.auth.service"); //No incluir esta línea o dejarla comentada
+        packages("co.edu.uniandes.csw.auth.filter");
+    }
+}
+```
