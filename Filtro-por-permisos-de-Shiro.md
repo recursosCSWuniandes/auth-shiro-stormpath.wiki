@@ -24,6 +24,8 @@ Para asignar los permisos de manera programática, se puede basar en la document
 
 Para asignar los permisos desde la interfaz web de Stormpath, se debe crear en la sección `Custom Data` un array con el nombre `apacheShiroPermissions`. Dentro de este array se debe crear como String cada uno de los permisos a añadir:
 
+## Ejemplo de permisos en Stormpath
+
 ```json
 {
     "apacheShiroPermissions": [
@@ -40,10 +42,10 @@ Para esto, se usa un filtro de Shiro llamado [`HttpMethodPermissionFilter`][rest
 
 ```
 [urls]
-/books/** = rest[perm]
+/editorials/** = rest[editorial]
 ```
 
-Con dicha configuración, se crea un filtro que, al realizar una petición `GET`, exige que el usuario conectado tenga el permiso `perm:read`. Igualmente, para una petición `POST` se requiere el permiso `perm:create`.
+Con dicha configuración, se crea un filtro que, al realizar una petición `GET`, exige que el usuario conectado tenga el permiso `editorial:read`. Igualmente, para una petición `POST` se requiere el permiso `editorial:create`, para una petición `PUT` se necesita el permiso `editorial:update` y para una petición `DELETE` se necesita el permiso `editorial:delete`. Asumiendo que el usuario conectado tiene asignados los permisos ilustrados en el ejemplo de permisos en Stormpath, Shiro no le permitiría completar una solicitud con método `DELETE`.
 
 Sin embargo, el filtro rest de Shiro redirige al usuario a la página de login cuando niega el acceso a un recurso. Por esta razón creamos una extensión de este filtro para personalizar el comportamiento al rechazar una petición. Esto se realiza con la clase `RestFilter`.
 
@@ -54,7 +56,7 @@ Para usar este filtro con Shiro basta con asignarle un nombre en shiro.ini y asi
 restFilter = co.edu.uniandes.csw.auth.filter.RestFilter
 
 [urls]
-/books/** = restFilter[perm]
+/editorials/** = restFilter[editorial]
 ```
 
 De esta manera, cuando un usuario sea negado el acceso a un recurso, Shiro retornará el estado `403 - Forbidden`.
